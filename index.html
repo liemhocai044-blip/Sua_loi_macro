@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virus macro Word Excel</title>
+<style>
+:root{
+  --bg:#f4f6f9; --card:#ffffff; --ink:#1d2733; --muted:#5d6b7a; --line:#dde3ea;
+  --blue:#143f6e; --blue2:#e6eef8; --red:#c0262b; --red2:#fdecec; --orange:#d65a0a; --orange2:#fff3e6;
+  --green:#16803d; --green2:#e4f4ea; --yellow:#fff8d6;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#11161c; --card:#1a2129; --ink:#e7edf3; --muted:#9aa8b6; --line:#2c3641;
+    --blue:#7db3ec; --blue2:#1c2a3a; --red:#ff7a7e; --red2:#3a1d1f; --orange:#ffa264; --orange2:#3a2716;
+    --green:#5fd18a; --green2:#173022; --yellow:#3a3417; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px 48px}
+header{background:#143f6e;color:#fff;padding:28px 16px 24px}
+header .wrap{padding-bottom:0}
+header h1{margin:0 0 6px;font-size:clamp(22px,4vw,32px);line-height:1.25}
+header p{margin:0;color:#cfe0f2;font-size:17px}
+h2{font-size:clamp(20px,3vw,25px);margin:36px 0 12px;color:var(--blue)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:14px 0}
+.warn{background:var(--red2);border-color:transparent}
+.warn b{color:var(--red)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+@media (min-width:700px){.grid{grid-template-columns:1fr 1fr}}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.tile .big{font-size:30px;line-height:1}
+.tile h3{margin:8px 0 4px;font-size:17px;white-space:nowrap}
+.tile .big svg{width:40px;height:40px;display:block}
+.tile p{margin:0;color:var(--muted);font-size:15px}
+/* mô phỏng */
+.sim{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:760px){.sim{grid-template-columns:1.05fr 1fr}}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.pc .bar{background:var(--blue2);padding:8px 12px;font-size:14px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.pc .bar i{width:10px;height:10px;border-radius:50%;background:#c9d3de;display:inline-block}
+.files{padding:10px 12px;min-height:250px}
+.f{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:8px;font-size:15px;animation:pop .35s ease}
+.f .ic{width:30px;height:30px;display:grid;place-items:center;flex:none}
+.f .ic svg{width:30px;height:30px;display:block}
+
+.f .ic{position:relative}
+.f.bad .ic::after{content:"!";position:absolute;right:-6px;bottom:-5px;width:16px;height:16px;border-radius:50%;background:#f5b400;color:#1d2733;font-size:12px;font-weight:800;line-height:16px;text-align:center;border:2px solid var(--card)}
+.ico-demo{display:inline-flex;align-items:center;gap:18px;flex-wrap:wrap;margin:6px 0 4px}
+.ico-demo span{display:inline-flex;align-items:center;gap:8px;font-size:15px}
+.f.bad{background:var(--red2)} .f.bad .name{color:var(--red);font-weight:600}
+.f.gone{opacity:.45;text-decoration:line-through}
+.f.lock .name::after{content:"  🔒 không mở được";color:var(--red);font-size:13px;text-decoration:none}
+.f.clean{background:var(--green2)} .f.clean .name{color:var(--green);font-weight:600}
+.f.quar{opacity:.55}
+.f .name{word-break:break-all}
+.apps{display:flex;gap:10px;flex-wrap:wrap;padding:10px 12px;border-top:1px solid var(--line)}
+.app{display:flex;align-items:center;gap:7px;font-size:14px;padding:5px 12px 5px 6px;border-radius:20px;background:var(--blue2)}
+.app svg{width:22px;height:22px;display:block;flex:none}
+.app.dead svg{filter:grayscale(1);opacity:.6}
+.toast{display:flex;gap:12px;background:#f3f3f3;color:#1b1b1b;border:1px solid #d6d6d6;border-radius:8px;padding:12px 14px;margin:2px 0 10px;font-family:"Segoe UI",system-ui,sans-serif;font-size:13.5px;line-height:1.45;animation:pop .35s ease;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.toast svg{width:26px;height:26px;flex:none;margin-top:2px}
+.toast .hd{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.toast .hd b{font-weight:600}
+.toast .tm{color:#555;margin-bottom:6px}
+.toast .vi{margin-top:8px;padding:6px 8px;border-radius:6px;background:#fdecec;color:#b3161c;font-weight:600}
+.app.dead{background:var(--red2);color:var(--red);text-decoration:line-through}
+.app.ok{background:var(--green2);color:var(--green)}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+.story{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column}
+.step-no{font-size:14px;color:var(--muted);margin-bottom:4px}
+.story h3{margin:0 0 8px;font-size:20px}
+.story p{margin:0 0 10px}
+.msg{border-radius:8px;padding:10px 12px;font-size:15px;margin-top:auto}
+.msg.red{background:var(--red2);color:var(--red)}
+.msg.green{background:var(--green2);color:var(--green)}
+.msg.yellow{background:var(--yellow)}
+.ctrl{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+button{font:inherit;font-weight:600;border:0;border-radius:8px;padding:10px 18px;cursor:pointer;min-height:44px}
+.b-main{background:#16803d;color:#fff}
+.b-sec{background:var(--blue2);color:var(--blue)}
+.b-red{background:#c0262b;color:#fff}
+button:disabled{opacity:.45;cursor:default}
+.dots{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.dots span{width:28px;height:6px;border-radius:3px;background:var(--line)}
+.dots span.on{background:var(--orange)}
+.dots span.safe{background:var(--green)}
+/* bước bảo vệ */
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:14px 16px 14px 62px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:10px 0}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;background:#143f6e;color:#fff;display:grid;place-items:center;font-weight:700}
+ol.steps li.bkav::before{background:#d65a0a}
+ol.steps h3{margin:0 0 4px;font-size:18px}
+ol.steps p{margin:0;color:var(--muted)}
+.dl{display:inline-block;margin-top:10px;background:#16803d;color:#fff;text-decoration:none;padding:12px 20px;border-radius:8px;font-weight:700}
+.dl:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.ext{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+.ext code{background:var(--red2);color:var(--red);padding:3px 9px;border-radius:6px;font-size:15px}
+.ext code.good{background:var(--green2);color:var(--green)}
+.note{color:var(--muted);font-size:14px}
+.disclaimer{margin-top:12px;background:var(--yellow);border-radius:8px;padding:10px 12px;font-size:15px;color:var(--ink)}
+footer{color:var(--muted);font-size:14px;margin-top:32px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Virus macro trong file Word, Excel, PowerPoint</h1>
+    <p>Mô phỏng dễ hiểu: virus lây như thế nào, gây hại ra sao, và cách tự bảo vệ máy tính.</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <h2>1. Nhận biết file bị nhiễm</h2>
+  <div class="card">
+    <p style="margin-top:0">File bình thường có đuôi:</p>
+    <div class="ext"><code class="good">.docx</code><code class="good">.xlsx</code><code class="good">.pptx</code></div>
+    <p>File có <b>chữ M ở cuối đuôi</b> là file <b>chứa macro</b> (một đoạn lệnh tự chạy). Nếu thầy cô không tự tạo, đó là dấu hiệu nhiễm virus:</p>
+    <div class="ext"><code>.docm</code><code>.xlsm</code><code>.pptm</code><code>.docxm</code><code>.xlsxm</code><code>.pptxm</code></div>
+    <p><b>Dấu hiệu trên biểu tượng:</b> file nhiễm có <b>dấu chấm than (!)</b> màu vàng ở góc biểu tượng Word, Excel, PowerPoint.</p>
+    <div class="ico-demo">
+      <span class="f w"><span class="ic" data-t="w"></span> Bình thường</span>
+      <span class="f w bad"><span class="ic" data-t="w"></span> Có macro (!)</span>
+      <span class="f x bad"><span class="ic" data-t="x"></span> Có macro (!)</span>
+      <span class="f p bad"><span class="ic" data-t="p"></span> Có macro (!)</span>
+    </div>
+    <p class="note" style="margin-bottom:0">Các đuôi lạ như <b>.docxm, .xlsxm, .pptxm</b> không phải đuôi thật của Office: đó là file do virus tự tạo ra. Thấy một file bình thường tự “đẻ” thêm bản sao có chữ M bên cạnh là máy đã nhiễm.</p>
+  </div>
+
+  <h2>2. Mô phỏng: virus lây và phá máy như thế nào</h2>
+  <p class="note">Bấm “Bước tiếp” để xem từng giai đoạn. Đây chỉ là hình minh họa, không có virus thật.</p>
+  <div class="sim">
+    <div class="pc" aria-live="polite">
+      <div class="bar"><i></i><i></i><i></i>&nbsp; Máy tính của giáo viên — thư mục Tài liệu</div>
+      <div class="files" id="files"></div>
+      <div class="apps" id="apps"></div>
+    </div>
+    <div class="story">
+      <div class="step-no" id="stepNo"></div>
+      <h3 id="stepTitle"></h3>
+      <p id="stepText"></p>
+      <div class="msg" id="stepMsg"></div>
+      <div class="dots" id="dots"></div>
+      <div class="ctrl">
+        <button class="b-sec" id="prev">◀ Quay lại</button>
+        <button class="b-main" id="next">Bước tiếp ▶</button>
+        <button class="b-sec" id="reset">Xem lại từ đầu</button>
+      </div>
+    </div>
+  </div>
+
+  <h2>3. Hậu quả</h2>
+  <div class="grid">
+    <div class="tile"><div class="big f w bad" style="display:inline-block;padding:0"><span class="ic" data-t="w" style="width:40px;height:40px"></span></div><h3>File tự sinh thêm</h3><p>Mỗi file Word/Excel bị nhân bản thành .docm, .docxm, .xlsm... làm đầy thư mục, khó biết file nào là thật.</p></div>
+    <div class="tile"><div class="big" data-app="zalo"></div><h3>Zalo, phần mềm bị chặn</h3><p>Virus macro thường tải thêm <b>trojan</b>. Trojan có thể chặn hoặc làm hỏng Zalo và các phần mềm khác.</p></div>
+    <div class="tile"><div class="big" data-app="lock"></div><h3>Mất file, không mở được</h3><p>Có máy bị mã hóa hoặc xóa file. Tài liệu, giáo án, bảng điểm không mở được nữa.</p></div>
+    <div class="tile"><div class="big" data-app="spy"></div><h3>Lộ thông tin</h3><p>Trojan có thể lấy mật khẩu Zalo, email, tài khoản phần mềm của trường và gửi ra ngoài.</p></div>
+  </div>
+  <div class="card warn"><b>Rất dễ lây:</b> chỉ cần gửi một file nhiễm qua Zalo, email hoặc USB, người nhận mở ra và bấm “Enable Content / Bật nội dung” là máy người đó cũng nhiễm. Vì vậy cả tổ, cả trường cần dọn cùng một đợt.</div>
+
+  <h2>4. Cách bảo vệ máy tính</h2>
+  <ol class="steps">
+    <li class="bkav">
+      <h3>Cài và bật phần mềm diệt virus BKAV Pro</h3>
+      <p>BKAV Pro bảo vệ máy tính và dữ liệu, tự động phát hiện và diệt virus, chặn USB nhiễm. Luôn để BKAV tự cập nhật.</p>
+    </li>
+    <li>
+      <h3>Máy đang bị file tự sinh đuôi M? Tải công cụ sửa lỗi macro</h3>
+      <p>Tải file zip về, bấm chuột phải chọn <b>Extract All</b> (giải nén), rồi bấm chuột phải vào <b>chong_macro_tron_bo.bat</b>, chọn <b>Run as administrator</b>. Trong cửa sổ hiện ra, gõ ổ đĩa cần quét (ví dụ <b>D:\</b>) rồi nhấn <b>Enter</b>. Công cụ tự làm sạch macro, trả file sạch về chỗ cũ, cất file nhiễm vào thư mục cách ly (không xóa) và chặn macro để không lây lại.</p>
+      <a class="dl" href="https://drive.google.com/file/d/1utfsdi6btChJ3BtHMkeZvS0_1UMgYW4Y/view?usp=sharing" target="_blank" rel="noopener">⬇ Tải công cụ sửa lỗi macro</a>
+      <div class="disclaimer"><b>Lưu ý:</b> Đây là công cụ do cá nhân tôi tự tìm hiểu và chia sẻ, <b>không phải khuyến cáo chính thức</b>. Ai cần thì dùng. Nếu thầy cô không tự tin, hãy mang máy ra cửa hàng hoặc nhờ kỹ thuật viên máy tính xử lý. Nếu tự thực hiện, thầy cô tự chịu trách nhiệm khi sử dụng công cụ này.</div>
+    </li>
+    <li class="bkav">
+      <h3>Quét lại toàn bộ máy bằng BKAV Pro</h3>
+      <p>Sửa xong, bấm nút cam <b>“Mở BKAV Pro để quét toàn bộ máy”</b> trong công cụ. Trên BKAV Pro: cập nhật, bấm <b>Quét</b>, chọn quét <b>toàn bộ máy tính</b>, chọn Diệt / Cách ly. Bước này rất quan trọng vì máy có thể đã bị <b>trojan</b>: loại virus nguy hiểm, có thể làm lộ thông tin hoặc mất file.</p>
+    </li>
+    <li>
+      <h3>Thói quen an toàn hằng ngày</h3>
+      <p>Không bấm “Enable Content / Bật nội dung” trên thanh vàng khi mở file lạ. Không mở file có đuôi lạ (.docxm, .xlsxm...). Nếu BKAV báo trojan: rút mạng, báo cho người phụ trách tin học, đổi mật khẩu Zalo/email từ một máy khác.</p>
+    </li>
+  </ol>
+
+  <footer>Tài liệu tuyên truyền phòng chống virus macro. Hình mô phỏng chỉ để minh họa.</footer>
+</div>
+
+<script>
+(function(){
+  var W='w',X='x',P='p';
+  // Mỗi bước: danh sách file, trạng thái phần mềm, chữ
+  var steps=[
+    {t:'Máy tính bình thường', p:'Thư mục chỉ có các file Word, Excel, PowerPoint bình thường. Zalo và các phần mềm chạy tốt.', m:['green','Mọi thứ hoạt động bình thường.'],
+     f:[[W,'GiaoAn_Tuan12.docx'],[X,'BangDiem_Lop6A.xlsx'],[P,'BaiGiang_Toan.pptx']], a:'ok'},
+    {t:'Nhận file lạ qua Zalo', p:'Một đồng nghiệp (máy đã nhiễm) gửi file “KeHoach_2026.docm” qua Zalo. Thầy cô tải về và mở ra.', m:['yellow','Word hiện thanh vàng: “Macros have been disabled — Enable Content”.'],
+     f:[[W,'GiaoAn_Tuan12.docx'],[X,'BangDiem_Lop6A.xlsx'],[P,'BaiGiang_Toan.pptx'],[W,'KeHoach_2026.docm','bad']], a:'ok'},
+    {t:'Bấm “Enable Content” — macro chạy', p:'Chỉ một cú bấm, đoạn macro ẩn trong file chạy. Nó chép mình vào mẫu Normal.dotm, nên từ nay MỌI file Word mở ra đều bị lây.', m:['red','Virus đã vào máy. Người dùng không thấy gì khác thường.'],
+     f:[[W,'GiaoAn_Tuan12.docx'],[X,'BangDiem_Lop6A.xlsx'],[P,'BaiGiang_Toan.pptx'],[W,'KeHoach_2026.docm','bad'],[W,'Normal.dotm (mẫu Word)','bad']], a:'ok'},
+    {t:'File tự sinh thêm đuôi M', p:'Mỗi lần mở file, virus tạo thêm bản sao có chữ M: .docm, .docxm, .xlsm, .xlsxm, .pptm... Thư mục đầy file lạ.', m:['red','Gửi bất kỳ file nào cho người khác lúc này là đang gửi virus.'],
+     f:[[W,'GiaoAn_Tuan12.docx'],[W,'GiaoAn_Tuan12.docm','bad'],[W,'GiaoAn_Tuan12.docxm','bad'],[X,'BangDiem_Lop6A.xlsx'],[X,'BangDiem_Lop6A.xlsm','bad'],[X,'BangDiem_Lop6A.xlsxm','bad'],[P,'BaiGiang_Toan.pptx'],[P,'BaiGiang_Toan.pptxm','bad']], a:'ok'},
+    {t:'Lây sang máy khác', p:'File nhiễm đi theo Zalo, email, USB và thư mục dùng chung sang máy đồng nghiệp. Cả tổ, cả trường có thể bị nhiễm trong vài ngày.', m:['red','Một máy nhiễm → nhiều máy nhiễm.'],
+     f:[[W,'GiaoAn_Tuan12.docm','bad'],[W,'GiaoAn_Tuan12.docxm','bad'],[X,'BangDiem_Lop6A.xlsm','bad'],[X,'BangDiem_Lop6A.xlsxm','bad'],[P,'BaiGiang_Toan.pptxm','bad'],[W,'→ gửi qua Zalo, USB, email...','bad']], a:'ok'},
+    {t:'Trojan: chặn Zalo, mất file, lộ thông tin', p:'Virus tải thêm trojan chạy ngầm. Zalo và một số phần mềm không mở được. Có máy bị mã hóa hoặc mất file, mật khẩu có thể bị gửi ra ngoài.', m:['red','Đây là giai đoạn nguy hiểm nhất: có thể mất dữ liệu và lộ thông tin.'],
+     f:[[W,'GiaoAn_Tuan12.docx','lock'],[X,'BangDiem_Lop6A.xlsx','lock'],[P,'BaiGiang_Toan.pptx','gone'],[W,'GiaoAn_Tuan12.docxm','bad'],[X,'BangDiem_Lop6A.xlsxm','bad']], a:'dead'},
+    {t:'Windows Defender báo virus nhưng KHÔNG diệt hết', p:'Máy chưa có BKAV, chỉ có Windows Defender: hiện cảnh báo “Remediation incomplete – Severe”, phát hiện Virus:Win32/Expiro, trạng thái “Abandoned”. Expiro là loại virus lây vào các file chương trình (.exe) và đánh cắp thông tin. “Abandoned / incomplete” nghĩa là Defender đã bỏ dở, virus VẪN CÒN trên máy.', m:['red','Không được bỏ qua cảnh báo này: rút mạng, quét bằng BKAV Pro (hoặc Microsoft Defender Offline), nhờ kỹ thuật viên; nhiều trường hợp phải cài lại Windows.'],
+     f:[[W,'GiaoAn_Tuan12.docx','lock'],[X,'BangDiem_Lop6A.xlsx','lock'],[W,'GiaoAn_Tuan12.docxm','bad'],[X,'BangDiem_Lop6A.xlsxm','bad']], a:'dead', toast:true},
+    {t:'Xử lý: công cụ sửa lỗi macro + BKAV Pro', p:'Chạy công cụ sửa lỗi macro: file được làm sạch và trả về đúng chỗ, file nhiễm vào thư mục cách ly, macro bị chặn để không lây lại. Sau đó quét toàn bộ máy bằng BKAV Pro để diệt trojan.', m:['green','Máy sạch, được bảo vệ. Nhớ: không bấm “Enable Content” với file lạ.'],
+     f:[[W,'GiaoAn_Tuan12.docx','clean'],[X,'BangDiem_Lop6A.xlsx','clean'],[P,'BaiGiang_Toan.pptx','clean'],[W,'.docxm, .xlsxm... → thư mục cách ly','quar']], a:'safe'}
+  ];
+  function office(t){
+    var c={w:['#41a5ee','#185abd','W'],x:['#33c481','#107c41','X'],p:['#ff8f6b','#c43e1c','P']}[t];
+    return '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="3" width="20" height="26" rx="3" fill="'+c[0]+'"/>'+
+      '<rect x="19" y="9" width="7" height="2" rx="1" fill="#fff" opacity=".85"/><rect x="19" y="14" width="7" height="2" rx="1" fill="#fff" opacity=".85"/><rect x="19" y="19" width="7" height="2" rx="1" fill="#fff" opacity=".85"/>'+
+      '<rect x="2" y="8" width="16" height="16" rx="3" fill="'+c[1]+'"/><text x="10" y="20.2" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#fff">'+c[2]+'</text></svg>';
+  }
+  var ICON={
+    zalo:'<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#0068ff"/><path d="M24 9.5c-9.7 0-17.5 6.4-17.5 14.3 0 4.5 2.5 8.5 6.4 11.1-.3 2-1.3 3.8-2.8 5.1 3-.1 5.7-1.1 7.8-2.6 1.9.5 3.9.7 6.1.7 9.7 0 17.5-6.4 17.5-14.3S33.7 9.5 24 9.5z" fill="#fff"/><text x="24" y="28.3" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="700" fill="#0068ff">Zalo</text></svg>',
+    browser:'<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#1a73e8"/><g fill="none" stroke="#fff" stroke-width="2.4"><circle cx="24" cy="24" r="14"/><ellipse cx="24" cy="24" rx="6" ry="14"/><path d="M10 24h28M12.5 16.5h23M12.5 31.5h23"/></g></svg>',
+    shield:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 7 10v12c0 11 7.4 19.3 17 22 9.6-2.7 17-11 17-22V10z" fill="#0f6cbd"/><path d="M24 4v40c9.6-2.7 17-11 17-22V10z" fill="#115ea3"/></svg>',
+    bkav:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 7 10v12c0 11 7.4 19.3 17 22 9.6-2.7 17-11 17-22V10z" fill="#f26b1d"/><path d="M21 14h6v7h7v6h-7v7h-6v-7h-7v-6h7z" fill="#fff"/></svg>',
+    lock:'<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="21" width="32" height="23" rx="5" fill="#c0262b"/><path d="M15 21v-6a9 9 0 0 1 18 0v6" fill="none" stroke="#c0262b" stroke-width="4.5"/><circle cx="24" cy="31" r="3.5" fill="#fff"/><rect x="22.5" y="31" width="3" height="7" rx="1.5" fill="#fff"/></svg>',
+    spy:'<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#5b2a86"/><path d="M12 22h24M15 22l3-9h12l3 9" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="18" cy="30" r="4.5" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="30" cy="30" r="4.5" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M22.5 30h3" stroke="#fff" stroke-width="2.5"/></svg>'
+  };
+  var appsList=[[ICON.zalo,'Zalo'],[office('w'),'Word'],[office('x'),'Excel'],[ICON.browser,'Trình duyệt']];
+  Array.prototype.forEach.call(document.querySelectorAll('[data-t]'),function(n){n.innerHTML=office(n.getAttribute('data-t'));});
+  Array.prototype.forEach.call(document.querySelectorAll('[data-app]'),function(n){n.innerHTML=ICON[n.getAttribute('data-app')];});
+  var TOAST='<div class="toast">'+ICON.shield+'<div style="flex:1"><div class="hd"><b>Remediation incomplete</b><span>Severe</span></div><div class="tm">11/28/2026 8:02 AM</div>'+
+    '<div>Detected: Virus:Win32/Expiro.HAD!MTB</div><div>Status: Abandoned</div><div>This threat or app might not be completely remediated.</div>'+
+    '<div class="vi">Nghĩa là: Windows Defender đã phát hiện virus nhưng KHÔNG diệt được hết.</div></div></div>';
+  var i=0, el=function(id){return document.getElementById(id)};
+  function render(){
+    var s=steps[i];
+    el('stepNo').textContent='Bước '+(i+1)+' / '+steps.length;
+    el('stepTitle').textContent=s.t;
+    el('stepText').textContent=s.p;
+    var m=el('stepMsg'); m.className='msg '+s.m[0]; m.textContent=s.m[1];
+    var fh=s.toast?TOAST:'';
+    s.f.forEach(function(x){
+      fh+='<div class="f '+x[0]+' '+(x[2]||'')+'"><span class="ic">'+office(x[0])+'</span><span class="name">'+x[1]+'</span></div>';
+    });
+    el('files').innerHTML=fh;
+    var ah='';
+    appsList.forEach(function(a,k){
+      var c='app'; if(s.a==='dead'&&k===0) c+=' dead'; if(s.a==='dead'&&k===3) c+=' dead'; if(s.a==='safe') c+=' ok';
+      ah+='<span class="'+c+'">'+a[0]+a[1]+(s.a==='dead'&&(k===0||k===3)?' — bị chặn':'')+'</span>';
+    });
+    if(s.a==='safe') ah+='<span class="app ok">'+ICON.bkav+'BKAV Pro đang bảo vệ</span>';
+    el('apps').innerHTML=ah;
+    var dh=''; for(var k=0;k<steps.length;k++){ dh+='<span class="'+(k<=i?(i===steps.length-1?'safe':'on'):'')+'"></span>'; }
+    el('dots').innerHTML=dh;
+    el('prev').disabled=i===0; el('next').disabled=i===steps.length-1;
+  }
+  el('next').onclick=function(){ if(i<steps.length-1){i++;render();} };
+  el('prev').onclick=function(){ if(i>0){i--;render();} };
+  el('reset').onclick=function(){ i=0; render(); };
+  render();
+})();
+</script>
+</body>
+</html>
